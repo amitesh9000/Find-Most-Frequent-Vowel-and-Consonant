@@ -1,0 +1,25 @@
+class Solution {
+    public int maxFreqSum(String s) {
+        int[] freq = new int[26];
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            int index = c - 'a';
+            freq[index] = freq[index] + 1;
+        }
+
+
+        int maxVow = 0;
+        int maxCons = 0;
+
+        for (int i = 0; i < 26; i++) {
+            char ch = (char) (i + 'a');
+            if ("aeiou".indexOf(ch) >= 0) {
+                maxVow = Math.max(maxVow, freq[i]);
+            } else {
+                maxCons = Math.max(maxCons, freq[i]);
+            }
+        }
+
+        return maxVow + maxCons;
+    }
+}
